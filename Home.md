@@ -449,7 +449,7 @@ J’ai ajouté les sources du plugin dans le bon répertoire et créé un nouvea
 
 
 ![](https://i.imgur.com/G81qFMl.png)
-https://i.imgur.com/7VrYWl5.png
+![](https://i.imgur.com/7VrYWl5.png)
 
 La prochaine étape consiste à créer un graph grâce à la requête suivante :
 
