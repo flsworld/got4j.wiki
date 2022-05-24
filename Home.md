@@ -29,7 +29,7 @@ Pour souligner les avantages d’une base graphique, le choix de la source d’i
 
 En 2018 s’achevait l’ultime saison de Game of Thrones sur HBO. Face à l’excitation autour de la dernière saison et l’explosion du nombre de fans, une multitude de jeux de données ont été mis à disposition du grand public. 
 
-L’étude que j’ai menée tient sa source de _mathbeveridge_[https://github.com/mathbeveridge/asoiaf](https://github.com/mathbeveridge/asoiaf). Les données sont disponibles au format CSV. Chaque ligne correspond à une interaction entre 2 protagonistes. Une interaction est comptabilisée dès lors que les noms de 2 personnages apparaissent dans un intervalle de 15 mots dans un des livres.
+L’étude que j’ai menée tient sa source de _mathbeveridge_ [https://github.com/mathbeveridge/asoiaf](https://github.com/mathbeveridge/asoiaf). Les données sont disponibles au format CSV. Chaque ligne correspond à une interaction entre 2 protagonistes. Une interaction est comptabilisée dès lors que les noms de 2 personnages apparaissent dans un intervalle de 15 mots dans un des livres.
 
 Le jeu de données est suffisamment large pour mettre en valeur les fondamentaux de Neo4j. Néanmoins, il ne possède que des relations point à point de même nature. 
 
@@ -50,7 +50,7 @@ Le _docker run_ de la figure 1 permet d’instancier une image Neo4j. Les option
 
 
 * -p publish, pour binder les ports du container avec les ports de la machine Docker et ainsi rendre accessible le container depuis l’extérieur
-* -v volume, pour lier chacun des répertoires du container avec le répertoire _$HOME/neo4j/data_correspondant à celui de la machine hôte
+* -v volume, pour lier chacun des répertoires du container avec le répertoire _$HOME/neo4j/data_ correspondant à celui de la machine hôte
 
 
 ### Import des données
@@ -69,8 +69,8 @@ Il est temps de charger les données dans la base à l’aide de Cypher, le lang
 
 
 
-* le fichier contenant les données est contenu dans le répertoire _$HOME/neo4j/import _qui a été mappé sur le répertoire utilisé pour l’import au sein du container.
-* _merge _est une clause Cypher qui a la particularité de créer une relation ou un nœud s’il n’existe pas. Sinon, le système enrichit l’existant avec les nouvelles données à insérer. 
+* le fichier contenant les données est contenu dans le répertoire _$HOME/neo4j/import_ qui a été mappé sur le répertoire utilisé pour l’import au sein du container.
+* _merge_ est une clause Cypher qui a la particularité de créer une relation ou un nœud s’il n’existe pas. Sinon, le système enrichit l’existant avec les nouvelles données à insérer. 
 
     Dans notre cas, nous allons créer un nœud pour chaque source et target de l’entité _Character_. Dans un souci de performance et de cohérence, j’ai ajouté  au préalable une contrainte d’unicité sur le nom de chaque personnage. Cette contrainte n’est pas mise en valeur ici. 
 
@@ -94,7 +94,7 @@ merge (src:Character {name:row.Source})
 ```
 
 
-Cette requête permet de créer, s’il n’existe pas, un nœud avec le label _Character _et dont la valeur de la propriété _name _(qui est d’ailleurs son identifiant) correspond à la valeur dans la colonne _Source _du fichier CSV contenant les données.
+Cette requête permet de créer, s’il n’existe pas, un nœud avec le label _Character_ et dont la valeur de la propriété _name_ (qui est d’ailleurs son identifiant) correspond à la valeur dans la colonne _Source_ du fichier CSV contenant les données.
 
 La création d’un nœud s’effectue à l’aide de parenthèses. Les propriétés sont encapsulées dans des accolades.
 
@@ -128,12 +128,12 @@ Il n’est pas nécessaire de nommer un nœud. Dans ce cas, si x et y ne sont pa
 ```
 
 
-Une série de nœuds connectés par des relations est appelée _path._
+Une série de nœuds connectés par des relations est appelée _path_ .
 
 
 #### Labels
 
-Un label est le descripteur qui caractérise un nœud. Dans le cas d’une relation, on parle de _type de relation. _Un label permet donc de segmenter un ensemble. Un nœud peut posséder un ou plusieurs labels comme dans notre exemple. Dans notre cas d’étude, nous avons le label _Character _pour identifier les personnages de la saga. Un label _Kind_ ou _Wicked _aurait pu être introduit et chaîné avec le label _Character_. 
+Un label est le descripteur qui caractérise un nœud. Dans le cas d’une relation, on parle de _type de relation_ . Un label permet donc de segmenter un ensemble. Un nœud peut posséder un ou plusieurs labels comme dans notre exemple. Dans notre cas d’étude, nous avons le label _Character_ pour identifier les personnages de la saga. Un label _Kind_ ou _Wicked_ aurait pu être introduit et chaîné avec le label _Character_ . 
 
 Le pattern utilisé dans une requête MATCH serait alors
 
@@ -240,16 +240,16 @@ Désormais, le sens de la relation est sans importance. Nous nous limitons aux d
 ![alt_text](images/image6.png "image_tooltip")
 
 
-La version texte présente désormais Jon Snow en 2<sup>e</sup> position alors que Stannis est 4<sup>e</sup> avec 89 _relations_. En abandonnant le sens de la relation dans la requête, Stannis gagne 11 relations dans le résultat.
+La version texte présente désormais Jon Snow en 2<sup>e</sup> position alors que Stannis est 4<sup>e</sup> avec 89 _relations_ . En abandonnant le sens de la relation dans la requête, Stannis gagne 11 relations dans le résultat.
 
 
 # Passage à l’échelle
 
 Neo4j a été développé pour pouvoir opérer à grande échelle. Les problématiques de disponibilité, reprise sur panne, sûreté des données ont été le fruit de discussions qui ont conduit à la naissance du _Causal Cluster. _Le causal cluster est le cluster de Neo4j. Ses caractéristiques majeures seront présentées dans ce chapitre.
 
-A l’instar des bases de données clé-valeurs, orientées documents ou colonnes, Neo4j possède son mécanisme de réplications. Il existe plusieurs _consistency models _comme le _strict_ ou _sequential consistency._ Cependant, Neo4j a opté pour le _causal consistency_ comme stratégie de réplication. Nous verrons plus loin ce que cela signifie. 
+A l’instar des bases de données clé-valeurs, orientées documents ou colonnes, Neo4j possède son mécanisme de réplications. Il existe plusieurs _consistency models_ comme le _strict_ ou _sequential consistency_ . Cependant, Neo4j a opté pour le _causal consistency_ comme stratégie de réplication. Nous verrons plus loin ce que cela signifie. 
 
-Avant de présenter les caractéristiques du cluster Neo4j, rappelons malheureusement que les fonctionnalités de clustering ne sont disponibles que dans l’_Enterprise Edition_. La présentation de l’architecture sera limitée et ne pourra faire preuve de démonstration. 
+Avant de présenter les caractéristiques du cluster Neo4j, rappelons malheureusement que les fonctionnalités de clustering ne sont disponibles que dans l’_Enterprise Edition_ . La présentation de l’architecture sera limitée et ne pourra faire preuve de démonstration. 
 
 La documentation précise que le causal cluster procure trois fonctionnalités majeures : 
 
@@ -286,7 +286,7 @@ Le but de Raft est de garder les logs des différentes machines du cluster cohé
 
 #### La campagne électorale 
 
-Un nœud peut-être follower, candidat ou leader. Au départ, tout le monde est follower. Le leader entretient la relation avec les autres nœuds en envoyant des _heartbeat _régulièrement pour asseoir son autorité. De ce fait, lorsqu’un follower ne reçoit plus de message pendant un certain temps, il provoque une élection en vue d'élire un nouveau leader. 
+Un nœud peut-être follower, candidat ou leader. Au départ, tout le monde est follower. Le leader entretient la relation avec les autres nœuds en envoyant des _heartbeat_ régulièrement pour asseoir son autorité. De ce fait, lorsqu’un follower ne reçoit plus de message pendant un certain temps, il provoque une élection en vue d'élire un nouveau leader. 
 
 Chaque follower en état de fonctionnement peut se porter candidat. Puis, chacun des nœuds va voter pour élire un nouveau leader. Le candidat qui obtient la majorité des votes est élu. 
 
@@ -304,14 +304,14 @@ Pour se souvenir de Raft, il faudra se rappeler qu’un radeau (raft) est compos
 
 #### La promesse de valeur
 
-Lorsque l’état d’une machine comprend un _committed_ _log entry, _le framework assure qu’aucune autre machine ne peut appliquer une commande différente pour le même index du log. Pour ce faire, le consensus se repose sur certaines propriétés : 
+Lorsque l’état d’une machine comprend un _committed_ _log entry_ ,le framework assure qu’aucune autre machine ne peut appliquer une commande différente pour le même index du log. Pour ce faire, le consensus se repose sur certaines propriétés : 
 
 
 
 * sûreté de l'élection : un seul leader après chaque élection
-* stratégie _append-only _: le leader ne peut ni supprimer ni surcharger une entrée de son log, il ne peut que rajouter après la dernière valeur commit
-* _log matching _: si 2 entrées dans des logs différents possèdent le même terme et le même index, alors ces logs contiennent exactement les mêmes commandes. 
-* _leader completeness _: c’est une propriété d’exhaustivité du log. Si une entrée a été commit par un leader, alors cette entrée sera nécessairement présente dans les logs des futurs leaders. 
+* stratégie _append-only_ : le leader ne peut ni supprimer ni surcharger une entrée de son log, il ne peut que rajouter après la dernière valeur commit
+* _log matching_ : si 2 entrées dans des logs différents possèdent le même terme et le même index, alors ces logs contiennent exactement les mêmes commandes. 
+* _leader completeness_ : c’est une propriété d’exhaustivité du log. Si une entrée a été commit par un leader, alors cette entrée sera nécessairement présente dans les logs des futurs leaders. 
 * sûreté de la machine à état : si un serveur a **appliqué **une commande pour une entrée de son log, alors aucune autre machine ne peut appliquer une commande différente pour le même index de son log.
 
 
@@ -390,14 +390,14 @@ Le terme, cette suite croissante d’entiers, est utilisé afin de détecter les
 
 ## Les composants du cluster
 
-Au départ, dans l’architecture du causal cluster, chaque serveur contenait exactement les mêmes données. Chaque base de données devait être une réplication exacte de l’ensemble des données. Ce n’est qu’à partir de Neo4j 4.0 que le partitionnement est apparu avec _Fabric._ 
+Au départ, dans l’architecture du causal cluster, chaque serveur contenait exactement les mêmes données. Chaque base de données devait être une réplication exacte de l’ensemble des données. Ce n’est qu’à partir de Neo4j 4.0 que le partitionnement est apparu avec _Fabric_ . 
 
 Dans l’organisation du causal cluster, il y a deux types de serveur : le core server et le read replica. Un petit nombre de serveurs assure la gestion du cluster et sera le cerveau du groupe alors qu’un plus grand nombre de serveurs aura pour rôle de servir d’équivalent de cache, de reverse-proxy, .. la partie musculaire, celle qui va traiter tout le volume de la charge de travail. 
 
 
 ### Core server 
 
-Lorsqu’une application envoie une requête d’écriture ou de mise à jour à Neo4j, c’est le _core server _qui la réceptionne. Il garantit en outre la sûreté des données. C’est lui le responsable de la circulation des informations dont la cohérence est assurée par le consensus Raft.  
+Lorsqu’une application envoie une requête d’écriture ou de mise à jour à Neo4j, c’est le _core server_ qui la réceptionne. Il garantit en outre la sûreté des données. C’est lui le responsable de la circulation des informations dont la cohérence est assurée par le consensus Raft.  
 
 Dès que le core server rejoint le cluster, il est immédiatement affecté à un groupe Raft. Comme vu précédemment, chaque groupe Raft possède un leader. Il est **indépendant**, ce qui signifie qu’un core server peut être leader pour une base de données et follower pour une autre.
 
@@ -439,14 +439,14 @@ Figure 5 : répartition de la requête entrante dans le cluster
 
 ### Causons causalité
 
-Quand un changement intervenu sur l’un des nœuds du système est également le précurseur d’un changement auprès de ses voisins, l’ordre des événements est la conception que l’on se fait de l’ordre de causalité. Raft n’impose pas de frontière causale (_causal boundary_). Cela signifie que dans son processus de causalité, l’ordre des événements dans les logs n’est pas toujours le reflet de la réalité. Cela dépend de l’instant auquel la propagation du log a été effectuée.
+Quand un changement intervenu sur l’un des nœuds du système est également le précurseur d’un changement auprès de ses voisins, l’ordre des événements est la conception que l’on se fait de l’ordre de causalité. Raft n’impose pas de frontière causale ( _causal boundary_ ). Cela signifie que dans son processus de causalité, l’ordre des événements dans les logs n’est pas toujours le reflet de la réalité. Cela dépend de l’instant auquel la propagation du log a été effectuée.
 
 Il n’existe pas de mécanisme pour stopper le service d’un client connecté à un serveur qui est en retard sur le leader. C’est ainsi qu’est conçu Raft et c’est normal dans les systèmes distribués.  
 
 
 ### Où est le marque-page ? 
 
-Chez Neo4j, on pallie à ce manque de cohérence en introduisant la notion de _bookmark_. Le bookmark n’est en réalité qu’un simple token que l’on introduit dans la session. C’est une chaîne de caractère qui représente la dernière transaction que le client a vu. Donc, à chaque fois que le client souhaite interagir avec la base de données, le système intègre ce token et demande à la base de données de traiter la requête si et seulement si la version de la base est la même que celle du client. C’est un mécanisme de contrôle de concurrence optimiste. Plusieurs transactions peuvent être effectuées continuellement sans pour autant interférer l’une avec l’autre. Elles sont insensibles aux défaillances du réseau ou aux pannes de serveurs et aux conflits provoqués par des transactions concurrentes.
+Chez Neo4j, on pallie à ce manque de cohérence en introduisant la notion de _bookmark_ . Le bookmark n’est en réalité qu’un simple token que l’on introduit dans la session. C’est une chaîne de caractère qui représente la dernière transaction que le client a vu. Donc, à chaque fois que le client souhaite interagir avec la base de données, le système intègre ce token et demande à la base de données de traiter la requête si et seulement si la version de la base est la même que celle du client. C’est un mécanisme de contrôle de concurrence optimiste. Plusieurs transactions peuvent être effectuées continuellement sans pour autant interférer l’une avec l’autre. Elles sont insensibles aux défaillances du réseau ou aux pannes de serveurs et aux conflits provoqués par des transactions concurrentes.
 
 
 ### Le cas classique
@@ -489,7 +489,7 @@ Neo4j comporte plusieurs attraits pour faciliter sa compréhension et son introd
 
 Un court paragraphe est dédié à la présentation des drivers, c'est-à-dire des interfaces possibles avec Neo4j. 
 
-Neo4j est propriétaire du protocole binaire Bolt. C’est grâce à Bolt que les communications entre l’application cliente et le serveur de base de données sont effectuées. Au sein du cluster Neo4j, Bolt permet de bénéficier d’un routage plus pertinent, avec répartition de la charge et gestion du _failover_. 
+Neo4j est propriétaire du protocole binaire Bolt. C’est grâce à Bolt que les communications entre l’application cliente et le serveur de base de données sont effectuées. Au sein du cluster Neo4j, Bolt permet de bénéficier d’un routage plus pertinent, avec répartition de la charge et gestion du _failover_ . 
 
 Neo4j bénéficie de plusieurs drivers officiels développés pour les langages / frameworks les plus répandues dans le monde du développement logiciel : 
 
@@ -547,7 +547,7 @@ La prochaine étape consiste à créer un graph grâce à la requête suivante :
 
 Lorsque l’on travaille sur des jeux de données volumineux, Neo4j recommande d’effectuer une estimation pour avoir plus de détails. Notamment, il est nécessaire de connaître la place que prendra le graph en mémoire pour ne pas se retrouver avec des procédures qui échouent. 
 
-Pour illustrer un algorithme de la librairie des graphs contenue dans Neo4j, j’ai choisi le _Triangle Count_. Il est facile à appréhender puisque comme son nom l’indique, il compte le nombre de triangle pour chaque nœud du graph. Un triangle est un ensemble de trois nœuds ou chacun des nœuds possède une relation avec les deux autres.  La procédure est la suivante :
+Pour illustrer un algorithme de la librairie des graphs contenue dans Neo4j, j’ai choisi le _Triangle Count_ . Il est facile à appréhender puisque comme son nom l’indique, il compte le nombre de triangle pour chaque nœud du graph. Un triangle est un ensemble de trois nœuds ou chacun des nœuds possède une relation avec les deux autres.  La procédure est la suivante :
 
 
 
@@ -596,7 +596,7 @@ Le dépôt est sur Github et il est disponible à l’adresse suivante : [https:
 
 ### Sandbox en ligne 
 
-Neo4j a développé une version en ligne de sa base de données. Sans sortir le moindre sou, il est possible de tester quelques fonctionnalités importantes pendant trois jours. Après s’être inscrit, des jeux de données sont disponibles comme celui des _panama papers_, des enquêtes criminelles, de la finale de la coupe du monde de foot féminin de 2019 ou sur la détection de fraude. Ironie du sort, j’ai sélectionné un jeu de données sur les trolls russes sur la plate-forme Twitter durant l’élection de D. Trump en 2015. 
+Neo4j a développé une version en ligne de sa base de données. Sans sortir le moindre sou, il est possible de tester quelques fonctionnalités importantes pendant trois jours. Après s’être inscrit, des jeux de données sont disponibles comme celui des _panama papers_ , des enquêtes criminelles, de la finale de la coupe du monde de foot féminin de 2019 ou sur la détection de fraude. Ironie du sort, j’ai sélectionné un jeu de données sur les trolls russes sur la plate-forme Twitter durant l’élection de D. Trump en 2015. 
 
 Ce _data set_ explore les données fournies par NBC News suite à leur enquête sur ces trolls russe au sein de la plate-forme sociale.
 
