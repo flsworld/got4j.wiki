@@ -56,13 +56,7 @@ Le _docker run_ de la figure 1 permet d’instancier une image Neo4j. Les option
 ### Import des données
 
 
-
-<p id="gdcalert2" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image2.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert3">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image2.png "image_tooltip")
-
-
+![Chargement des données dans la base](https://i.imgur.com/lZom0CX.png)
 Figure 2 : Chargement des données dans la base
 
 Il est temps de charger les données dans la base à l’aide de Cypher, le langage permettant de requêter Neo4j. Explicitons cette requête :
@@ -191,11 +185,7 @@ La requête nous rapporte pour chaque personnage cible, le nombre de relations c
 Voici la réponse dans sa représentation graphique
 
 
-
-<p id="gdcalert3" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image3.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert4">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image3.png "image_tooltip")
+![](https://i.imgur.com/VQ6aMRy.png)
 
 
 On n’y comprend pas grand chose. Cela provient surement du fait que l’on interroge pratiquement tout le graph en entier. Dans le résultat de la requête, on demande la liste de tous les nœuds en interaction !
@@ -203,11 +193,7 @@ On n’y comprend pas grand chose. Cela provient surement du fait que l’on int
 Neo4j propose d’autres représentations de la réponse. Voici ce que la version texte affiche
 
 
-
-<p id="gdcalert4" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image4.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert5">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image4.png "image_tooltip")
+![](https://i.imgur.com/majW3wA.png)
 
 
 Stannis est deuxième avec 78 interactions !
@@ -225,19 +211,10 @@ ORDER BY COUNT(r) DESC LIMIT 10
 Désormais, le sens de la relation est sans importance. Nous nous limitons aux dix premiers résultats pour faciliter la lecture. Les résultats sont les suivants :
 
 
-
-<p id="gdcalert5" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image5.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert6">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image5.png "image_tooltip")
+https://i.imgur.com/0yXyOvU.png
 
 
-
-
-<p id="gdcalert6" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image6.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert7">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image6.png "image_tooltip")
+https://i.imgur.com/PvtALjl.png
 
 
 La version texte présente désormais Jon Snow en 2<sup>e</sup> position alors que Stannis est 4<sup>e</sup> avec 89 _relations_ . En abandonnant le sens de la relation dans la requête, Stannis gagne 11 relations dans le résultat.
@@ -261,12 +238,7 @@ La documentation précise que le causal cluster procure trois fonctionnalités m
 
 
 
-<p id="gdcalert7" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image7.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert8">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image7.png "image_tooltip")
-
-
+![Schématisation du Causal Cluster](https://i.imgur.com/ylTSFQa.png)
 _Schématisation du Causal Cluster_
 
 Les paragraphes suivants expliquent et détaillent les rôles et implications de chacun des acteurs du cluster. Quels principes sont mis en œuvre ? Quelle topologie de cluster sont disponibles ? 
@@ -329,19 +301,8 @@ Le terme est défini par l’horloge logique du système. Cette horloge tient co
 S3 était le leader avant qu’il ne tombe en panne. Puisque S1, S2, et S4 n’ont pas eu de réponse de S3, une élection a eu lieu. Chacun a voté pour soi la première fois (en vert) mais au second tour (en orange), S1 a été élu à l’unanimité. 
 
 
-
-<p id="gdcalert8" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image8.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert9">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image8.png "image_tooltip")
-
-
-<p id="gdcalert9" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image9.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert10">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image9.png "image_tooltip")
-
-
+![](https://i.imgur.com/hcY6dj7.png)
+![](https://i.imgur.com/5sLRpgN.png)
 Figure 3 : Election d’un leader, tiré de la page [https://raft.github.io/](https://raft.github.io/) 
 
 Certains candidats sont avantagés, à l’instar d’un lobby en opération, favorisant un candidat selon les règles suivantes et dans ce même ordre : 
@@ -376,13 +337,7 @@ Le scénario (c) contient une entrée supplémentaire durant le terme 6 par rapp
 Pour information, une nouvelle entrée non commit peut être supprimée sans risque de perte de données : c’est une <span style="text-decoration:underline;">transaction avortée</span>. Excepté les scénarios (a) et (b), tous les autres scénarios contiennent des transactions avortées.  
 
 
-
-<p id="gdcalert10" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image10.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert11">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image10.png "image_tooltip")
-
-
+![](https://i.imgur.com/UKR6x6p.png)
 Figure 4 : représentation des logs de 7 machines pour chaque terme
 
 Le terme, cette suite croissante d’entiers, est utilisé afin de détecter les incohérences entre les logs de chaque machine. Il permet aussi d’assurer les 5 propriétés clés de l’algorithme (exprimées tantôt dans le paragraphe sur la promesse de valeur).
@@ -418,19 +373,8 @@ Ne faisant pas partie du consensus Raft, la propriété évidente du tableau bla
 La figure 5 met en exergue les responsabilités des _core server_ (en bleu) et des _read replica_ (en vert). Une requête d’écriture appliquée par les core est ensuite propagée (à ne pas confondre avec la propagation du log) vers les read replica. En cas de lecture, le whiteboard est consulté et un read replica autorisé répond à la requête.
 
 
-
-<p id="gdcalert11" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image11.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert12">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image11.png "image_tooltip")
-
-
-<p id="gdcalert12" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image12.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert13">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image12.png "image_tooltip")
-
-
+![](https://i.imgur.com/sC6PBVF.png)
+![](https://i.imgur.com/cG7dOV0.png)
 Figure 5 : répartition de la requête entrante dans le cluster
 
 
@@ -456,25 +400,13 @@ Supposons que l’on souhaite achever le processus d’identification d’une ap
 L’idée est d’introduire un bookmark afin de ne pas perdre la page. L’application demande à obtenir un bookmark qu’elle va ensuite intégrer dans sa requête. Elle peut très bien intégrer ce bookmark dans une URL, dans des metadata ou dans un cookie, pour générer la session. Cette session permettra à ce bookmark de faire l’aller-retour et donc de revenir avec les bonnes informations. 
 
 
-
-<p id="gdcalert13" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image13.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert14">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image13.png "image_tooltip")
-
-
+![](https://i.imgur.com/F49txie.png)
 Figure 6 : requête de création de l’utilisateur
 
 Côté serveur, le bookmark de la figure 7 indique que l’application est en attente d’une lecture à partir de l’id de transaction 11. Dans cet univers asynchrone, le serveur interrogé n’est pas encore à jour, il n’en est qu’à l’id 10. Neo4j va donc mettre en pause l’exécution de la tâche pendant un temps nécessaire à la propagation de la transaction 11. Il y a donc des garanties fortes que l’application puisse toujours lire a minima ce qu’elle a écrit en utilisant cet idiome. 
 
 
-
-<p id="gdcalert14" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image14.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert15">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image14.png "image_tooltip")
-
-
+![](https://i.imgur.com/2tu6wU2.png)
 Figure 7 : serveur 5 en attente de synchronisation de son log pour recevoir la commande 11
 
 
@@ -504,10 +436,6 @@ Neo4j bénéficie de plusieurs drivers officiels développés pour les langages 
 Le schéma suivant met en avant l’architecture serveur dans l’exemple du driver python :
 
 
-
-<p id="gdcalert15" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline drawings not supported directly from Docs. You may want to copy the inline drawing to a standalone drawing and export by reference. See <a href="https://github.com/evbacher/gd2md-html/wiki/Google-Drawings-by-reference">Google Drawings by reference</a> for details. The img URL below is a placeholder. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert16">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
 ![drawing](https://docs.google.com/drawings/d/12345/export/png)
 
 La communauté a également développé des drivers pour d’autres langages : PERL, R, ...
@@ -520,29 +448,13 @@ La puissance des bases orientées graphe dispose de plusieurs atouts. L’un d�
 J’ai ajouté les sources du plugin dans le bon répertoire et créé un nouveau container avec les bonnes options pour pouvoir le faire tourner en local comme suit :
 
 
-
-<p id="gdcalert16" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image15.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert17">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image15.png "image_tooltip")
-
-
-
-
-<p id="gdcalert17" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image16.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert18">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image16.png "image_tooltip")
-
+![](https://i.imgur.com/G81qFMl.png)
+https://i.imgur.com/7VrYWl5.png
 
 La prochaine étape consiste à créer un graph grâce à la requête suivante :
 
 
-
-<p id="gdcalert18" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image17.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert19">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image17.png "image_tooltip")
+![](https://i.imgur.com/VTKSENA.png)
 
 
 Lorsque l’on travaille sur des jeux de données volumineux, Neo4j recommande d’effectuer une estimation pour avoir plus de détails. Notamment, il est nécessaire de connaître la place que prendra le graph en mémoire pour ne pas se retrouver avec des procédures qui échouent. 
@@ -550,24 +462,15 @@ Lorsque l’on travaille sur des jeux de données volumineux, Neo4j recommande d
 Pour illustrer un algorithme de la librairie des graphs contenue dans Neo4j, j’ai choisi le _Triangle Count_ . Il est facile à appréhender puisque comme son nom l’indique, il compte le nombre de triangle pour chaque nœud du graph. Un triangle est un ensemble de trois nœuds ou chacun des nœuds possède une relation avec les deux autres.  La procédure est la suivante :
 
 
-
-<p id="gdcalert19" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image18.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert20">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image18.png "image_tooltip")
+![](https://i.imgur.com/WbMSpnS.png)
 
 
 Le résultat présenté en figure 8 est intéressant. Nous pouvons constater d’abord qu’il n’est pas tout à fait le même que celui que nous avons fait précédemment avec Cypher, et pour cause, nous ne nous intéressons pas aux mêmes choses. Cette procédure aurait d’ailleurs pu être écrite à l’aide de Cypher mais cela aurait nécessité de connaître un peu mieux le langage avec, on l’imagine, des sous-requêtes imbriquées. 
 
 
-
-<p id="gdcalert20" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image19.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert21">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image19.png "image_tooltip")
-
-
+![](https://i.imgur.com/PllhQJ7.png)
 Figure 8 : nombre de triangles comptabilisés pour chaque personnage
+
 
 Nous remarquons que c’est toujours Tyrion le plus social des personnages. Pour être plus précis, Tyrion est celui pour qui le plus de triangles a été comptabilisé. La maison Baratheon est mieux représentée, on y voit même Robert ! Joffrey est devant Stannis. Doit-on en conclure que Stannis, en voyageant, a rencontré plus d’individus que Joffrey ? Ou que Joffrey est ancré dans un tissu social plus compact que Stannis du fait de sa résidence à King’s Landing ? NSP.
 
@@ -575,10 +478,7 @@ La première procédure utilisée était en mode _stream_. Cela signifie qu’el
 
 
 
-<p id="gdcalert21" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image20.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert22">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image20.png "image_tooltip")
+![](https://i.imgur.com/13TsbTb.png)
 
 
 Le mode stats sert à renvoyer des informations sur l’application de l’algorithme. Plusieurs caractéristiques sont disponibles. Dans notre exemple, nous voyons que pour les 796 nœuds du graph, on recense 5655 triangles. 
@@ -606,12 +506,7 @@ Fort de mon expérience sur Cypher, j’ai légèrement modifié une requête pr
 
 
 
-<p id="gdcalert22" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image21.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert23">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image21.png "image_tooltip")
-
-
+![](https://i.imgur.com/WW786bE.png)
 Figure 9 : sélection des tweets les plus partagés
 
 La conclusion est que les principaux tweet répertoriés ne contiennent pas de troll totalement farfelus. A l’aide d’une autre requête, on parvient tout de même à se divertir : 
