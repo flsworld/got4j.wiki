@@ -41,10 +41,10 @@ Fort de mon expérience de Docker en cours, j'ai  naturellement choisi de monter
 Après avoir procédé à l’installation de Docker, regardons la création du container. Docker Hub est une plate-forme qui regroupe et met à disposition des images provenant de vendeurs de logiciels, de logiciels open-source ou de la communauté. Neo4j possède une image officielle sur Docker Hub. Elle est utilisée dans ce projet comme  suit :
 
 
-</span></p><p class="c22"><span style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 604.63px; height: 276.00px;"><img alt="" src="https://imgur.com/dHFLbKa" style="width: 604.63px; height: 276.00px; margin-left: -0.00px; margin-top: -0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);" title=""></span><span class="c41 c2 c39">Figure 1 : Lancement d&rsquo;un container Neo4j</span></p>
+</span></p><p class="c22"><span style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 604.63px; height: 276.00px;"><img alt="" src="https://imgur.com/dHFLbKa" style="width: 604.63px; height: 276.00px; margin-left: -0.00px; margin-top: -0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);" title=""></span></p>
 
 
-![alt_text](images/image1.png "image_tooltip")
+![alt_text](https://imgur.com/dHFLbKa "image_tooltip")
 Figure 1 : Lancement d’un container Neo4j
 
 Le _docker run _de la figure 1 permet d’instancier une image Neo4j. Les options importantes passées à la commande sont : 
