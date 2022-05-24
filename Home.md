@@ -245,7 +245,7 @@ La version texte présente désormais Jon Snow en 2<sup>e</sup> position alors q
 
 # Passage à l’échelle
 
-Neo4j a été développé pour pouvoir opérer à grande échelle. Les problématiques de disponibilité, reprise sur panne, sûreté des données ont été le fruit de discussions qui ont conduit à la naissance du _Causal Cluster. _Le causal cluster est le cluster de Neo4j. Ses caractéristiques majeures seront présentées dans ce chapitre.
+Neo4j a été développé pour pouvoir opérer à grande échelle. Les problématiques de disponibilité, reprise sur panne, sûreté des données ont été le fruit de discussions qui ont conduit à la naissance du _Causal Cluster_ .Le causal cluster est le cluster de Neo4j. Ses caractéristiques majeures seront présentées dans ce chapitre.
 
 A l’instar des bases de données clé-valeurs, orientées documents ou colonnes, Neo4j possède son mécanisme de réplications. Il existe plusieurs _consistency models_ comme le _strict_ ou _sequential consistency_ . Cependant, Neo4j a opté pour le _causal consistency_ comme stratégie de réplication. Nous verrons plus loin ce que cela signifie. 
 
