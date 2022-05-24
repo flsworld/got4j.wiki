@@ -41,7 +41,7 @@ Fort de mon expérience de Docker en cours, j'ai  naturellement choisi de monter
 Après avoir procédé à l’installation de Docker, regardons la création du container. Docker Hub est une plate-forme qui regroupe et met à disposition des images provenant de vendeurs de logiciels, de logiciels open-source ou de la communauté. Neo4j possède une image officielle sur Docker Hub. Elle est utilisée dans ce projet comme  suit :
 
 
-![Lancement d'un container Neo4j](https://imgur.com/dHFLbKa)
+![Lancement d'un container Neo4j](https://i.imgur.com/dHFLbKa.png)
 Figure 1 : Lancement d’un container Neo4j
 
 
