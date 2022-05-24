@@ -1,4 +1,4 @@
-    **Introduction**
+# Introduction
 
 Depuis les années 70 et la naissance des SGBD, la représentation tabulaire des données était quasiment incontestée, ceci grâce à la fiabilité de ses mécanismes de transaction et à la clarté de ses préceptes d'arbitrage entre cohérence des données et temps de réponse. Les données sont structurées dans des tables. Les colonnes de ses tables comportent des types de données fixes. 
 
@@ -17,16 +17,7 @@ Il est très difficile de passer à côté de la série phénomène Game of Thro
 Dans ce qui suit, nous allons voir comment exploiter un jeu de données dans Neo4j. La syntaxe utilisée pour interroger cette base est brièvement rappelée. Parce que le cluster Neo4j doit beaucoup à Raft, nous expliciterons les principes de réplications de ce consensus. La dernière partie se consacre à mettre en avant certains bénéfices de l’usage de Neo4j.
 
 
-
-
-[TOC]
-
-
-
-
-
-# 
-    Interrogation des données
+# Interrogation des données
 
 
 ## Préparation des données
@@ -43,16 +34,14 @@ L’étude que j’ai menée tient sa source de _mathbeveridge _[https://github.
 Le jeu de données est suffisamment large pour mettre en valeur les fondamentaux de Neo4j. Néanmoins, il ne possède que des relations point à point de même nature. 
 
 
-###  \
-Docker
+### Docker
 
 Fort de mon expérience de Docker en cours, j'ai  naturellement choisi de monter mon propre container Neo4j. Outre l’économie de ressources sur la machine hôte par rapport au déploiement d’un vrai serveur, cela permet de déployer en une fraction de seconde. Ce rapport ne prévoit pas d’expliciter la procédure du build d’une version de production. 
 
 Après avoir procédé à l’installation de Docker, regardons la création du container. Docker Hub est une plate-forme qui regroupe et met à disposition des images provenant de vendeurs de logiciels, de logiciels open-source ou de la communauté. Neo4j possède une image officielle sur Docker Hub. Elle est utilisée dans ce projet comme  suit :
 
 
-
-<p id="gdcalert1" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image1.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert2">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+</span></p><p class="c22"><span style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 604.63px; height: 276.00px;"><img alt="" src="images/image10.png" style="width: 604.63px; height: 276.00px; margin-left: -0.00px; margin-top: -0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);" title=""></span><span class="c41 c2 c39">Figure 1 : Lancement d&rsquo;un container Neo4j</span></p>
 
 
 ![alt_text](images/image1.png "image_tooltip")
