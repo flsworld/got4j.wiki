@@ -211,10 +211,10 @@ ORDER BY COUNT(r) DESC LIMIT 10
 Désormais, le sens de la relation est sans importance. Nous nous limitons aux dix premiers résultats pour faciliter la lecture. Les résultats sont les suivants :
 
 
-https://i.imgur.com/0yXyOvU.png
+![](https://i.imgur.com/0yXyOvU.png)
 
 
-https://i.imgur.com/PvtALjl.png
+![](https://i.imgur.com/PvtALjl.png)
 
 
 La version texte présente désormais Jon Snow en 2<sup>e</sup> position alors que Stannis est 4<sup>e</sup> avec 89 _relations_ . En abandonnant le sens de la relation dans la requête, Stannis gagne 11 relations dans le résultat.
