@@ -29,7 +29,7 @@ Pour souligner les avantages d’une base graphique, le choix de la source d’i
 
 En 2018 s’achevait l’ultime saison de Game of Thrones sur HBO. Face à l’excitation autour de la dernière saison et l’explosion du nombre de fans, une multitude de jeux de données ont été mis à disposition du grand public. 
 
-L’étude que j’ai menée tient sa source de _mathbeveridge _[https://github.com/mathbeveridge/asoiaf](https://github.com/mathbeveridge/asoiaf). Les données sont disponibles au format CSV. Chaque ligne correspond à une interaction entre 2 protagonistes. Une interaction est comptabilisée dès lors que les noms de 2 personnages apparaissent dans un intervalle de 15 mots dans un des livres.
+L’étude que j’ai menée tient sa source de _mathbeveridge_[https://github.com/mathbeveridge/asoiaf](https://github.com/mathbeveridge/asoiaf). Les données sont disponibles au format CSV. Chaque ligne correspond à une interaction entre 2 protagonistes. Une interaction est comptabilisée dès lors que les noms de 2 personnages apparaissent dans un intervalle de 15 mots dans un des livres.
 
 Le jeu de données est suffisamment large pour mettre en valeur les fondamentaux de Neo4j. Néanmoins, il ne possède que des relations point à point de même nature. 
 
@@ -50,7 +50,7 @@ Le _docker run_ de la figure 1 permet d’instancier une image Neo4j. Les option
 
 
 * -p publish, pour binder les ports du container avec les ports de la machine Docker et ainsi rendre accessible le container depuis l’extérieur
-* -v volume, pour lier chacun des répertoires du container avec le répertoire _$HOME/neo4j/data _correspondant à celui de la machine hôte
+* -v volume, pour lier chacun des répertoires du container avec le répertoire _$HOME/neo4j/data_correspondant à celui de la machine hôte
 
 
 ### Import des données
