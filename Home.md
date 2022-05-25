@@ -239,7 +239,7 @@ La documentation précise que le causal cluster procure trois fonctionnalités m
 
 
 ![Schématisation du Causal Cluster](https://i.imgur.com/ylTSFQa.png)
-<p align="center"> _Schématisation du Causal Cluster_ </p>
+<p align="center"> Schématisation du Causal Cluster </p>
 
 Les paragraphes suivants expliquent et détaillent les rôles et implications de chacun des acteurs du cluster. Quels principes sont mis en œuvre ? Quelle topologie de cluster sont disponibles ? 
 
