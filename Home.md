@@ -42,7 +42,7 @@ Après avoir procédé à l’installation de Docker, regardons la création du 
 
 
 ![Lancement d'un container Neo4j](https://i.imgur.com/dHFLbKa.png)
-<p align="center"><span style="font-size:10em;">Figure 1 : Lancement d’un container Neo4j</span></p>
+<span style="font-size:10em;"><p align="center">Figure 1 : Lancement d’un container Neo4j</p></span>
 
 
 Le _docker run_ de la figure 1 permet d’instancier une image Neo4j. Les options importantes passées à la commande sont : 
