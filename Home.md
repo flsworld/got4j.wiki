@@ -42,7 +42,7 @@ Après avoir procédé à l’installation de Docker, regardons la création du 
 
 
 ![Lancement d'un container Neo4j](https://i.imgur.com/dHFLbKa.png)
-<p align="center"><font size="3">Figure 1 : Lancement d’un container Neo4j</font></p>
+<p align="center"> Figure 1 : Lancement d’un container Neo4j </p>
 
 
 Le _docker run_ de la figure 1 permet d’instancier une image Neo4j. Les options importantes passées à la commande sont : 
@@ -57,7 +57,7 @@ Le _docker run_ de la figure 1 permet d’instancier une image Neo4j. Les option
 
 
 ![Chargement des données dans la base](https://i.imgur.com/lZom0CX.png)
-Figure 2 : Chargement des données dans la base
+<p align="center"> Figure 2 : Chargement des données dans la base </p>
 
 Il est temps de charger les données dans la base à l’aide de Cypher, le langage permettant de requêter Neo4j. Explicitons cette requête :
 
@@ -303,7 +303,7 @@ S3 était le leader avant qu’il ne tombe en panne. Puisque S1, S2, et S4 n’o
 
 ![](https://i.imgur.com/hcY6dj7.png)
 ![](https://i.imgur.com/5sLRpgN.png)
-Figure 3 : Election d’un leader, tiré de la page [https://raft.github.io/](https://raft.github.io/) 
+<p align="center"> Figure 3 : Election d’un leader, tiré de la page [https://raft.github.io/](https://raft.github.io/) </p>
 
 Certains candidats sont avantagés, à l’instar d’un lobby en opération, favorisant un candidat selon les règles suivantes et dans ce même ordre : 
 
@@ -338,7 +338,7 @@ Pour information, une nouvelle entrée non commit peut être supprimée sans ris
 
 
 ![](https://i.imgur.com/UKR6x6p.png)
-Figure 4 : représentation des logs de 7 machines pour chaque terme
+<p align="center"> Figure 4 : représentation des logs de 7 machines pour chaque terme </p>
 
 Le terme, cette suite croissante d’entiers, est utilisé afin de détecter les incohérences entre les logs de chaque machine. Il permet aussi d’assurer les 5 propriétés clés de l’algorithme (exprimées tantôt dans le paragraphe sur la promesse de valeur).
 
@@ -375,7 +375,7 @@ La figure 5 met en exergue les responsabilités des _core server_ (en bleu) et d
 
 ![](https://i.imgur.com/sC6PBVF.png)
 ![](https://i.imgur.com/cG7dOV0.png)
-Figure 5 : répartition de la requête entrante dans le cluster
+<p align="center"> Figure 5 : répartition de la requête entrante dans le cluster </p>
 
 
 ## Le pattern que l’on appelle bookmarking
@@ -401,13 +401,13 @@ L’idée est d’introduire un bookmark afin de ne pas perdre la page. L’appl
 
 
 ![](https://i.imgur.com/F49txie.png)
-Figure 6 : requête de création de l’utilisateur
+<p align="center"> Figure 6 : requête de création de l’utilisateur </p>
 
 Côté serveur, le bookmark de la figure 7 indique que l’application est en attente d’une lecture à partir de l’id de transaction 11. Dans cet univers asynchrone, le serveur interrogé n’est pas encore à jour, il n’en est qu’à l’id 10. Neo4j va donc mettre en pause l’exécution de la tâche pendant un temps nécessaire à la propagation de la transaction 11. Il y a donc des garanties fortes que l’application puisse toujours lire a minima ce qu’elle a écrit en utilisant cet idiome. 
 
 
 ![](https://i.imgur.com/2tu6wU2.png)
-Figure 7 : serveur 5 en attente de synchronisation de son log pour recevoir la commande 11
+<p align="center"> Figure 7 : serveur 5 en attente de synchronisation de son log pour recevoir la commande 11 </p>
 
 
 
@@ -469,7 +469,7 @@ Le résultat présenté en figure 8 est intéressant. Nous pouvons constater d�
 
 
 ![](https://i.imgur.com/PllhQJ7.png)
-Figure 8 : nombre de triangles comptabilisés pour chaque personnage
+<p align="center"> Figure 8 : nombre de triangles comptabilisés pour chaque personnage </p>
 
 
 Nous remarquons que c’est toujours Tyrion le plus social des personnages. Pour être plus précis, Tyrion est celui pour qui le plus de triangles a été comptabilisé. La maison Baratheon est mieux représentée, on y voit même Robert ! Joffrey est devant Stannis. Doit-on en conclure que Stannis, en voyageant, a rencontré plus d’individus que Joffrey ? Ou que Joffrey est ancré dans un tissu social plus compact que Stannis du fait de sa résidence à King’s Landing ? NSP.
@@ -507,7 +507,7 @@ Fort de mon expérience sur Cypher, j’ai légèrement modifié une requête pr
 
 
 ![](https://i.imgur.com/WW786bE.png)
-Figure 9 : sélection des tweets les plus partagés
+<p align="center"> Figure 9 : sélection des tweets les plus partagés </p>
 
 La conclusion est que les principaux tweet répertoriés ne contiennent pas de troll totalement farfelus. A l’aide d’une autre requête, on parvient tout de même à se divertir : 
 
